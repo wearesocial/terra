@@ -1,4 +1,1101 @@
-parcelRequire=function(e,r,t,n){var i,o="function"==typeof parcelRequire&&parcelRequire,u="function"==typeof require&&require;function f(t,n){if(!r[t]){if(!e[t]){var i="function"==typeof parcelRequire&&parcelRequire;if(!n&&i)return i(t,!0);if(o)return o(t,!0);if(u&&"string"==typeof t)return u(t);var c=new Error("Cannot find module '"+t+"'");throw c.code="MODULE_NOT_FOUND",c}p.resolve=function(r){return e[t][1][r]||r},p.cache={};var l=r[t]=new f.Module(t);e[t][0].call(l.exports,p,l,l.exports,this)}return r[t].exports;function p(e){return f(p.resolve(e))}}f.isParcelRequire=!0,f.Module=function(e){this.id=e,this.bundle=f,this.exports={}},f.modules=e,f.cache=r,f.parent=o,f.register=function(r,t){e[r]=[function(e,r){r.exports=t},{}]};for(var c=0;c<t.length;c++)try{f(t[c])}catch(e){i||(i=e)}if(t.length){var l=f(t[t.length-1]);"object"==typeof exports&&"undefined"!=typeof module?module.exports=l:"function"==typeof define&&define.amd?define(function(){return l}):n&&(this[n]=l)}if(parcelRequire=f,i)throw i;return f}({"LViS":[function(require,module,exports) {
-"use strict";function e(e,t){return null!=t&&"undefined"!=typeof Symbol&&t[Symbol.hasInstance]?!!t[Symbol.hasInstance](e):e instanceof t}!function(t){var n,r,a=document.querySelectorAll(".terra-search"),o=!0;function s(){var e=document.querySelectorAll(".terra__dropdown"),t=function(){for(var e=document.createElement("fakeelement"),t={transition:"transitionend",OTransition:"oTransitionEnd",MozTransition:"transitionend",WebkitTransition:"webkitTransitionEnd"},n=Object.keys(t),r=0,a=n.length;r<a;r++){var o=n[r];if(void 0!==e.style[o])return t[o]}return null}();e.forEach(function(e){if(e.classList.contains("visible")){if(t){var n=e.querySelector(".terra__dropdown__list");n.style.height="0",n.addEventListener(t,function e(){this.style.display="none",this.removeEventListener(t,e)})}else e.style.display="none";e.classList.remove("visible")}})}function i(e,a){if(!e.classList.contains("terra"))return!0;a&&a.preventDefault();var s=t(e);s.find('input[name="terra-more"]').val(o?0:1);var i=s.serialize(),l=s.find(".terra-container");return(!o||i!=r)&&(r=i,s.addClass("terra--ajax"),function(e,t){var n=e.split("&"),r=[],a="",o={},s=window.location.search.substr(1),i=window.location.hash,l={};s.split("&").forEach(function(e){var t=e.split("=");l[t[0]]=decodeURIComponent(t[1])}),o=l,n.forEach(function(e){if(-1===e.indexOf("posts-")&&-1===e.indexOf("query-")&&-1===e.indexOf("posts_per")){var t=e.split("=")[0];o[t]&&delete o[t],t.length>0&&r.push(e)}}),a=-1===t.indexOf("-feed")?terra.archiveurl:location.protocol+"//"+location.host+location.pathname;var c=r.join("&"),d=a+(c.length?"?":"")+c+i;window.MSInputMethodContext&&document.documentMode||window.history.pushState({},"",d)}(i,e.name),function(e,r,a){n&&n.abort(),t("body").trigger("terraStart",[e,a]);var s={action:"nine3_terra",nonce:terra.nonce,terraFilter:!0,terraName:e.attr("name"),terraAppend:!o,params:r,uid:e.data("uid")};e.removeClass("terra--done"),n=t.ajax({type:"POST",url:terra.ajaxurl,data:s,success:function(n){o&&a.empty();var r=t(n);if(r.length){r.not(".terra-posts-found").addClass("loaded"),a.append(r);var s=parseInt(a.find("terra-found").html(),10),i=(parseInt(a.find("terra-posts-count").html(),10),parseInt(a.find("terra-offset").html(),10)),l=a.find("terra-tax").html();if(l){var c=l.split(",");l.length&&t(".terra__select.terra-filter option").each(function(e,t){c.includes(t.value)||""===t.value||null==t.value||"ASC"===t.value||"DESC"===t.value?t.removeAttribute("disabled"):t.setAttribute("disabled","disabled")})}e.find('input[name="posts-offset"]').val(i),0===s||i===s?(e.addClass("terra-more--none"),e.find(".terra-submit").hide()):(e.removeClass("terra-more--none"),e.find(".terra-submit").show());var d=e.find(".terra-posts-found__label");d.length&&d.html(a.find("terra-posts-found-label").html()),a.find("terra-tax").remove(),a.find("terra-found").remove(),a.find("terra-offset").remove(),a.find("terra-posts-count").remove(),a.find("terra-posts-found-label").remove(),e.removeClass("terra--ajax"),e.addClass("terra--done")}else e.addClass("terra-more--none");o=!0,t("body").trigger("terraDone",[a,r])}})}(s,i,l),!1)}document.addEventListener("click",function(e){var n=e.target,r=n.parentNode;r.classList.contains("terra__dropdown__selected")&&(r=(n=r).parentNode);var a=r.classList.contains("visible");if(s(),!a)if(n.classList.contains("terra__dropdown__selected")){var o=n.nextSibling;o.style.maxHeight="none",o.style.height="0px",o.style.display="block",o.style.height="".concat(o.children[0].clientHeight,"px"),r.classList.add("visible"),e.stopPropagation()}else if(n.classList.contains("terra__dropdown__list__button")){var l=n.getAttribute("name"),c=t(n).closest("form")[0].querySelector('select[data-filter="'.concat(l,'"]')),d=t(n).closest(".terra__dropdown")[0].querySelector(".terra__dropdown__selected__label");c.value=n.value,d.innerHTML=n.innerHTML}else if(n.classList.contains("terra-filter")&&n.type&&["checkbox","radio"].indexOf(n.type)>=0){i(t(n).closest("form")[0])}}),a.forEach(function(e){var n=t(e).closest("form.terra")[0],r=parseInt(e.getAttribute("data-debounce"),10)||200,a=null;e.addEventListener("input",function(){clearTimeout(a),a=setTimeout(function(){i(n)},r)});for(var o=document.querySelectorAll(".terra .g02__suggested-link"),s=function(t){o[t].addEventListener("click",function(r){var a=o[t].innerHTML;r.preventDefault(),e.value=a,i(n)})},l=0;l<o.length;l++)s(l)}),t("body").on("click",".terra-submit",function(){o=!1,i(t(event.target).closest("form")[0])}).ready(function(){var n,a;a=" -webkit- -moz- -o- -ms- ".split(" "),("ontouchstart"in window||window.DocumentTouch&&e(document,DocumentTouch)||(n=["(",a.join("touch-enabled),("),"heartz",")"].join(""),window.matchMedia(n).matches))&&t("form.terra").addClass("is-touch"),r=t("form.terra").first().serialize()}).on("change",".terra__select",function(){var e=t(this),n=e.closest("form");(n.hasClass("is-touch")||e.hasClass("default-style"))&&i(n.get(0))}),t("body").on("submit",function(e){i(e.target,e)}),t('.terra button[type="reset"]').on("click",function(){t(".terra__select option").each(function(){t(this).prop("disabled")?t(this).attr("selected","selected"):t(this).removeAttr("selected")})});var l=!!window.MSInputMethodContext&&!!document.documentMode;document.addEventListener("reset",function(e){if(l){var t=window.location.href,n=t.substring(0,t.indexOf("?"));window.location.href=n+"?f=#filters"}else!function(e){var t=e.elements;e.reset();for(var n=0;n<t.length;n++){var r=t[n],a=r.type.toLowerCase();if("posts_per_page"!=r.name&&"posts-offset"!=r.name)switch(a){case"search":r.value="",r.defaultValue="";break;case"text":case"password":case"textarea":case"hidden":r.value="";break;case"radio":case"checkbox":r.checked&&(r.checked=!1);break;case"select":case"select-one":case"select-multi":r.selectedIndex=0}}i(e)}(e.target)})}(jQuery);
-},{}]},{},["LViS"], null)
-//# sourceMappingURL=/terra.js.map
+// modules are defined as an array
+// [ module function, map of requires ]
+//
+// map of requires is short require name -> numeric require
+//
+// anything defined in a previous bundle is accessed via the
+// orig method which is the require for previous bundles
+
+(function (
+  modules,
+  entry,
+  mainEntry,
+  parcelRequireName,
+  externals,
+  distDir,
+  publicUrl,
+  devServer
+) {
+  /* eslint-disable no-undef */
+  var globalObject =
+    typeof globalThis !== 'undefined'
+      ? globalThis
+      : typeof self !== 'undefined'
+      ? self
+      : typeof window !== 'undefined'
+      ? window
+      : typeof global !== 'undefined'
+      ? global
+      : {};
+  /* eslint-enable no-undef */
+
+  // Save the require from previous bundle to this closure if any
+  var previousRequire =
+    typeof globalObject[parcelRequireName] === 'function' &&
+    globalObject[parcelRequireName];
+
+  var importMap = previousRequire.i || {};
+  var cache = previousRequire.cache || {};
+  // Do not use `require` to prevent Webpack from trying to bundle this call
+  var nodeRequire =
+    typeof module !== 'undefined' &&
+    typeof module.require === 'function' &&
+    module.require.bind(module);
+
+  function newRequire(name, jumped) {
+    if (!cache[name]) {
+      if (!modules[name]) {
+        if (externals[name]) {
+          return externals[name];
+        }
+        // if we cannot find the module within our internal map or
+        // cache jump to the current global require ie. the last bundle
+        // that was added to the page.
+        var currentRequire =
+          typeof globalObject[parcelRequireName] === 'function' &&
+          globalObject[parcelRequireName];
+        if (!jumped && currentRequire) {
+          return currentRequire(name, true);
+        }
+
+        // If there are other bundles on this page the require from the
+        // previous one is saved to 'previousRequire'. Repeat this as
+        // many times as there are bundles until the module is found or
+        // we exhaust the require chain.
+        if (previousRequire) {
+          return previousRequire(name, true);
+        }
+
+        // Try the node require function if it exists.
+        if (nodeRequire && typeof name === 'string') {
+          return nodeRequire(name);
+        }
+
+        var err = new Error("Cannot find module '" + name + "'");
+        err.code = 'MODULE_NOT_FOUND';
+        throw err;
+      }
+
+      localRequire.resolve = resolve;
+      localRequire.cache = {};
+
+      var module = (cache[name] = new newRequire.Module(name));
+
+      modules[name][0].call(
+        module.exports,
+        localRequire,
+        module,
+        module.exports,
+        globalObject
+      );
+    }
+
+    return cache[name].exports;
+
+    function localRequire(x) {
+      var res = localRequire.resolve(x);
+      if (res === false) {
+        return {};
+      }
+      // Synthesize a module to follow re-exports.
+      if (Array.isArray(res)) {
+        var m = {__esModule: true};
+        res.forEach(function (v) {
+          var key = v[0];
+          var id = v[1];
+          var exp = v[2] || v[0];
+          var x = newRequire(id);
+          if (key === '*') {
+            Object.keys(x).forEach(function (key) {
+              if (
+                key === 'default' ||
+                key === '__esModule' ||
+                Object.prototype.hasOwnProperty.call(m, key)
+              ) {
+                return;
+              }
+
+              Object.defineProperty(m, key, {
+                enumerable: true,
+                get: function () {
+                  return x[key];
+                },
+              });
+            });
+          } else if (exp === '*') {
+            Object.defineProperty(m, key, {
+              enumerable: true,
+              value: x,
+            });
+          } else {
+            Object.defineProperty(m, key, {
+              enumerable: true,
+              get: function () {
+                if (exp === 'default') {
+                  return x.__esModule ? x.default : x;
+                }
+                return x[exp];
+              },
+            });
+          }
+        });
+        return m;
+      }
+      return newRequire(res);
+    }
+
+    function resolve(x) {
+      var id = modules[name][1][x];
+      return id != null ? id : x;
+    }
+  }
+
+  function Module(moduleName) {
+    this.id = moduleName;
+    this.bundle = newRequire;
+    this.require = nodeRequire;
+    this.exports = {};
+  }
+
+  newRequire.isParcelRequire = true;
+  newRequire.Module = Module;
+  newRequire.modules = modules;
+  newRequire.cache = cache;
+  newRequire.parent = previousRequire;
+  newRequire.distDir = distDir;
+  newRequire.publicUrl = publicUrl;
+  newRequire.devServer = devServer;
+  newRequire.i = importMap;
+  newRequire.register = function (id, exports) {
+    modules[id] = [
+      function (require, module) {
+        module.exports = exports;
+      },
+      {},
+    ];
+  };
+
+  // Only insert newRequire.load when it is actually used.
+  // The code in this file is linted against ES5, so dynamic import is not allowed.
+  // INSERT_LOAD_HERE
+
+  Object.defineProperty(newRequire, 'root', {
+    get: function () {
+      return globalObject[parcelRequireName];
+    },
+  });
+
+  globalObject[parcelRequireName] = newRequire;
+
+  for (var i = 0; i < entry.length; i++) {
+    newRequire(entry[i]);
+  }
+
+  if (mainEntry) {
+    // Expose entry point to Node, AMD or browser globals
+    // Based on https://github.com/ForbesLindesay/umd/blob/master/template.js
+    var mainExports = newRequire(mainEntry);
+
+    // CommonJS
+    if (typeof exports === 'object' && typeof module !== 'undefined') {
+      module.exports = mainExports;
+
+      // RequireJS
+    } else if (typeof define === 'function' && define.amd) {
+      define(function () {
+        return mainExports;
+      });
+    }
+  }
+})({"iHZJa":[function(require,module,exports,__globalThis) {
+var global = arguments[3];
+var HMR_HOST = null;
+var HMR_PORT = 1234;
+var HMR_SERVER_PORT = 1234;
+var HMR_SECURE = false;
+var HMR_ENV_HASH = "2271d230cba81a20";
+var HMR_USE_SSE = false;
+module.bundle.HMR_BUNDLE_ID = "ec04a757b9952fc5";
+"use strict";
+/* global HMR_HOST, HMR_PORT, HMR_SERVER_PORT, HMR_ENV_HASH, HMR_SECURE, HMR_USE_SSE, chrome, browser, __parcel__import__, __parcel__importScripts__, ServiceWorkerGlobalScope */ /*::
+import type {
+  HMRAsset,
+  HMRMessage,
+} from '@parcel/reporter-dev-server/src/HMRServer.js';
+interface ParcelRequire {
+  (string): mixed;
+  cache: {|[string]: ParcelModule|};
+  hotData: {|[string]: mixed|};
+  Module: any;
+  parent: ?ParcelRequire;
+  isParcelRequire: true;
+  modules: {|[string]: [Function, {|[string]: string|}]|};
+  HMR_BUNDLE_ID: string;
+  root: ParcelRequire;
+}
+interface ParcelModule {
+  hot: {|
+    data: mixed,
+    accept(cb: (Function) => void): void,
+    dispose(cb: (mixed) => void): void,
+    // accept(deps: Array<string> | string, cb: (Function) => void): void,
+    // decline(): void,
+    _acceptCallbacks: Array<(Function) => void>,
+    _disposeCallbacks: Array<(mixed) => void>,
+  |};
+}
+interface ExtensionContext {
+  runtime: {|
+    reload(): void,
+    getURL(url: string): string;
+    getManifest(): {manifest_version: number, ...};
+  |};
+}
+declare var module: {bundle: ParcelRequire, ...};
+declare var HMR_HOST: string;
+declare var HMR_PORT: string;
+declare var HMR_SERVER_PORT: string;
+declare var HMR_ENV_HASH: string;
+declare var HMR_SECURE: boolean;
+declare var HMR_USE_SSE: boolean;
+declare var chrome: ExtensionContext;
+declare var browser: ExtensionContext;
+declare var __parcel__import__: (string) => Promise<void>;
+declare var __parcel__importScripts__: (string) => Promise<void>;
+declare var globalThis: typeof self;
+declare var ServiceWorkerGlobalScope: Object;
+*/ var OVERLAY_ID = '__parcel__error__overlay__';
+var OldModule = module.bundle.Module;
+function Module(moduleName) {
+    OldModule.call(this, moduleName);
+    this.hot = {
+        data: module.bundle.hotData[moduleName],
+        _acceptCallbacks: [],
+        _disposeCallbacks: [],
+        accept: function(fn) {
+            this._acceptCallbacks.push(fn || function() {});
+        },
+        dispose: function(fn) {
+            this._disposeCallbacks.push(fn);
+        }
+    };
+    module.bundle.hotData[moduleName] = undefined;
+}
+module.bundle.Module = Module;
+module.bundle.hotData = {};
+var checkedAssets /*: {|[string]: boolean|} */ , disposedAssets /*: {|[string]: boolean|} */ , assetsToDispose /*: Array<[ParcelRequire, string]> */ , assetsToAccept /*: Array<[ParcelRequire, string]> */ , bundleNotFound = false;
+function getHostname() {
+    return HMR_HOST || (typeof location !== 'undefined' && location.protocol.indexOf('http') === 0 ? location.hostname : 'localhost');
+}
+function getPort() {
+    return HMR_PORT || (typeof location !== 'undefined' ? location.port : HMR_SERVER_PORT);
+}
+// eslint-disable-next-line no-redeclare
+let WebSocket = globalThis.WebSocket;
+if (!WebSocket && typeof module.bundle.root === 'function') try {
+    // eslint-disable-next-line no-global-assign
+    WebSocket = module.bundle.root('ws');
+} catch  {
+// ignore.
+}
+var hostname = getHostname();
+var port = getPort();
+var protocol = HMR_SECURE || typeof location !== 'undefined' && location.protocol === 'https:' && ![
+    'localhost',
+    '127.0.0.1',
+    '0.0.0.0'
+].includes(hostname) ? 'wss' : 'ws';
+// eslint-disable-next-line no-redeclare
+var parent = module.bundle.parent;
+if (!parent || !parent.isParcelRequire) {
+    // Web extension context
+    var extCtx = typeof browser === 'undefined' ? typeof chrome === 'undefined' ? null : chrome : browser;
+    // Safari doesn't support sourceURL in error stacks.
+    // eval may also be disabled via CSP, so do a quick check.
+    var supportsSourceURL = false;
+    try {
+        (0, eval)('throw new Error("test"); //# sourceURL=test.js');
+    } catch (err) {
+        supportsSourceURL = err.stack.includes('test.js');
+    }
+    var ws;
+    if (HMR_USE_SSE) ws = new EventSource('/__parcel_hmr');
+    else try {
+        // If we're running in the dev server's node runner, listen for messages on the parent port.
+        let { workerData, parentPort } = module.bundle.root('node:worker_threads') /*: any*/ ;
+        if (workerData !== null && workerData !== void 0 && workerData.__parcel) {
+            parentPort.on('message', async (message)=>{
+                try {
+                    await handleMessage(message);
+                    parentPort.postMessage('updated');
+                } catch  {
+                    parentPort.postMessage('restart');
+                }
+            });
+            // After the bundle has finished running, notify the dev server that the HMR update is complete.
+            queueMicrotask(()=>parentPort.postMessage('ready'));
+        }
+    } catch  {
+        if (typeof WebSocket !== 'undefined') try {
+            ws = new WebSocket(protocol + '://' + hostname + (port ? ':' + port : '') + '/');
+        } catch (err) {
+            // Ignore cloudflare workers error.
+            if (err.message && !err.message.includes('Disallowed operation called within global scope')) console.error(err.message);
+        }
+    }
+    if (ws) {
+        // $FlowFixMe
+        ws.onmessage = async function(event /*: {data: string, ...} */ ) {
+            var data /*: HMRMessage */  = JSON.parse(event.data);
+            await handleMessage(data);
+        };
+        if (ws instanceof WebSocket) {
+            ws.onerror = function(e) {
+                if (e.message) console.error(e.message);
+            };
+            ws.onclose = function() {
+                console.warn("[parcel] \uD83D\uDEA8 Connection to the HMR server was lost");
+            };
+        }
+    }
+}
+async function handleMessage(data /*: HMRMessage */ ) {
+    checkedAssets = {} /*: {|[string]: boolean|} */ ;
+    disposedAssets = {} /*: {|[string]: boolean|} */ ;
+    assetsToAccept = [];
+    assetsToDispose = [];
+    bundleNotFound = false;
+    if (data.type === 'reload') fullReload();
+    else if (data.type === 'update') {
+        // Remove error overlay if there is one
+        if (typeof document !== 'undefined') removeErrorOverlay();
+        let assets = data.assets;
+        // Handle HMR Update
+        let handled = assets.every((asset)=>{
+            return asset.type === 'css' || asset.type === 'js' && hmrAcceptCheck(module.bundle.root, asset.id, asset.depsByBundle);
+        });
+        // Dispatch a custom event in case a bundle was not found. This might mean
+        // an asset on the server changed and we should reload the page. This event
+        // gives the client an opportunity to refresh without losing state
+        // (e.g. via React Server Components). If e.preventDefault() is not called,
+        // we will trigger a full page reload.
+        if (handled && bundleNotFound && assets.some((a)=>a.envHash !== HMR_ENV_HASH) && typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') handled = !window.dispatchEvent(new CustomEvent('parcelhmrreload', {
+            cancelable: true
+        }));
+        if (handled) {
+            console.clear();
+            // Dispatch custom event so other runtimes (e.g React Refresh) are aware.
+            if (typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') window.dispatchEvent(new CustomEvent('parcelhmraccept'));
+            await hmrApplyUpdates(assets);
+            hmrDisposeQueue();
+            // Run accept callbacks. This will also re-execute other disposed assets in topological order.
+            let processedAssets = {};
+            for(let i = 0; i < assetsToAccept.length; i++){
+                let id = assetsToAccept[i][1];
+                if (!processedAssets[id]) {
+                    hmrAccept(assetsToAccept[i][0], id);
+                    processedAssets[id] = true;
+                }
+            }
+        } else fullReload();
+    }
+    if (data.type === 'error') {
+        // Log parcel errors to console
+        for (let ansiDiagnostic of data.diagnostics.ansi){
+            let stack = ansiDiagnostic.codeframe ? ansiDiagnostic.codeframe : ansiDiagnostic.stack;
+            console.error("\uD83D\uDEA8 [parcel]: " + ansiDiagnostic.message + '\n' + stack + '\n\n' + ansiDiagnostic.hints.join('\n'));
+        }
+        if (typeof document !== 'undefined') {
+            // Render the fancy html overlay
+            removeErrorOverlay();
+            var overlay = createErrorOverlay(data.diagnostics.html);
+            // $FlowFixMe
+            document.body.appendChild(overlay);
+        }
+    }
+}
+function removeErrorOverlay() {
+    var overlay = document.getElementById(OVERLAY_ID);
+    if (overlay) {
+        overlay.remove();
+        console.log("[parcel] \u2728 Error resolved");
+    }
+}
+function createErrorOverlay(diagnostics) {
+    var overlay = document.createElement('div');
+    overlay.id = OVERLAY_ID;
+    let errorHTML = '<div style="background: black; opacity: 0.85; font-size: 16px; color: white; position: fixed; height: 100%; width: 100%; top: 0px; left: 0px; padding: 30px; font-family: Menlo, Consolas, monospace; z-index: 9999;">';
+    for (let diagnostic of diagnostics){
+        let stack = diagnostic.frames.length ? diagnostic.frames.reduce((p, frame)=>{
+            return `${p}
+<a href="${protocol === 'wss' ? 'https' : 'http'}://${hostname}:${port}/__parcel_launch_editor?file=${encodeURIComponent(frame.location)}" style="text-decoration: underline; color: #888" onclick="fetch(this.href); return false">${frame.location}</a>
+${frame.code}`;
+        }, '') : diagnostic.stack;
+        errorHTML += `
+      <div>
+        <div style="font-size: 18px; font-weight: bold; margin-top: 20px;">
+          \u{1F6A8} ${diagnostic.message}
+        </div>
+        <pre>${stack}</pre>
+        <div>
+          ${diagnostic.hints.map((hint)=>"<div>\uD83D\uDCA1 " + hint + '</div>').join('')}
+        </div>
+        ${diagnostic.documentation ? `<div>\u{1F4DD} <a style="color: violet" href="${diagnostic.documentation}" target="_blank">Learn more</a></div>` : ''}
+      </div>
+    `;
+    }
+    errorHTML += '</div>';
+    overlay.innerHTML = errorHTML;
+    return overlay;
+}
+function fullReload() {
+    if (typeof location !== 'undefined' && 'reload' in location) location.reload();
+    else if (typeof extCtx !== 'undefined' && extCtx && extCtx.runtime && extCtx.runtime.reload) extCtx.runtime.reload();
+    else try {
+        let { workerData, parentPort } = module.bundle.root('node:worker_threads') /*: any*/ ;
+        if (workerData !== null && workerData !== void 0 && workerData.__parcel) parentPort.postMessage('restart');
+    } catch (err) {
+        console.error("[parcel] \u26A0\uFE0F An HMR update was not accepted. Please restart the process.");
+    }
+}
+function getParents(bundle, id) /*: Array<[ParcelRequire, string]> */ {
+    var modules = bundle.modules;
+    if (!modules) return [];
+    var parents = [];
+    var k, d, dep;
+    for(k in modules)for(d in modules[k][1]){
+        dep = modules[k][1][d];
+        if (dep === id || Array.isArray(dep) && dep[dep.length - 1] === id) parents.push([
+            bundle,
+            k
+        ]);
+    }
+    if (bundle.parent) parents = parents.concat(getParents(bundle.parent, id));
+    return parents;
+}
+function updateLink(link) {
+    var href = link.getAttribute('href');
+    if (!href) return;
+    var newLink = link.cloneNode();
+    newLink.onload = function() {
+        if (link.parentNode !== null) // $FlowFixMe
+        link.parentNode.removeChild(link);
+    };
+    newLink.setAttribute('href', // $FlowFixMe
+    href.split('?')[0] + '?' + Date.now());
+    // $FlowFixMe
+    link.parentNode.insertBefore(newLink, link.nextSibling);
+}
+var cssTimeout = null;
+function reloadCSS() {
+    if (cssTimeout || typeof document === 'undefined') return;
+    cssTimeout = setTimeout(function() {
+        var links = document.querySelectorAll('link[rel="stylesheet"]');
+        for(var i = 0; i < links.length; i++){
+            // $FlowFixMe[incompatible-type]
+            var href /*: string */  = links[i].getAttribute('href');
+            var hostname = getHostname();
+            var servedFromHMRServer = hostname === 'localhost' ? new RegExp('^(https?:\\/\\/(0.0.0.0|127.0.0.1)|localhost):' + getPort()).test(href) : href.indexOf(hostname + ':' + getPort());
+            var absolute = /^https?:\/\//i.test(href) && href.indexOf(location.origin) !== 0 && !servedFromHMRServer;
+            if (!absolute) updateLink(links[i]);
+        }
+        cssTimeout = null;
+    }, 50);
+}
+function hmrDownload(asset) {
+    if (asset.type === 'js') {
+        if (typeof document !== 'undefined') {
+            let script = document.createElement('script');
+            script.src = asset.url + '?t=' + Date.now();
+            if (asset.outputFormat === 'esmodule') script.type = 'module';
+            return new Promise((resolve, reject)=>{
+                var _document$head;
+                script.onload = ()=>resolve(script);
+                script.onerror = reject;
+                (_document$head = document.head) === null || _document$head === void 0 || _document$head.appendChild(script);
+            });
+        } else if (typeof importScripts === 'function') {
+            // Worker scripts
+            if (asset.outputFormat === 'esmodule') return import(asset.url + '?t=' + Date.now());
+            else return new Promise((resolve, reject)=>{
+                try {
+                    importScripts(asset.url + '?t=' + Date.now());
+                    resolve();
+                } catch (err) {
+                    reject(err);
+                }
+            });
+        }
+    }
+}
+async function hmrApplyUpdates(assets) {
+    global.parcelHotUpdate = Object.create(null);
+    let scriptsToRemove;
+    try {
+        // If sourceURL comments aren't supported in eval, we need to load
+        // the update from the dev server over HTTP so that stack traces
+        // are correct in errors/logs. This is much slower than eval, so
+        // we only do it if needed (currently just Safari).
+        // https://bugs.webkit.org/show_bug.cgi?id=137297
+        // This path is also taken if a CSP disallows eval.
+        if (!supportsSourceURL) {
+            let promises = assets.map((asset)=>{
+                var _hmrDownload;
+                return (_hmrDownload = hmrDownload(asset)) === null || _hmrDownload === void 0 ? void 0 : _hmrDownload.catch((err)=>{
+                    // Web extension fix
+                    if (extCtx && extCtx.runtime && extCtx.runtime.getManifest().manifest_version == 3 && typeof ServiceWorkerGlobalScope != 'undefined' && global instanceof ServiceWorkerGlobalScope) {
+                        extCtx.runtime.reload();
+                        return;
+                    }
+                    throw err;
+                });
+            });
+            scriptsToRemove = await Promise.all(promises);
+        }
+        assets.forEach(function(asset) {
+            hmrApply(module.bundle.root, asset);
+        });
+    } finally{
+        delete global.parcelHotUpdate;
+        if (scriptsToRemove) scriptsToRemove.forEach((script)=>{
+            if (script) {
+                var _document$head2;
+                (_document$head2 = document.head) === null || _document$head2 === void 0 || _document$head2.removeChild(script);
+            }
+        });
+    }
+}
+function hmrApply(bundle /*: ParcelRequire */ , asset /*:  HMRAsset */ ) {
+    var modules = bundle.modules;
+    if (!modules) return;
+    if (asset.type === 'css') reloadCSS();
+    else if (asset.type === 'js') {
+        let deps = asset.depsByBundle[bundle.HMR_BUNDLE_ID];
+        if (deps) {
+            if (modules[asset.id]) {
+                // Remove dependencies that are removed and will become orphaned.
+                // This is necessary so that if the asset is added back again, the cache is gone, and we prevent a full page reload.
+                let oldDeps = modules[asset.id][1];
+                for(let dep in oldDeps)if (!deps[dep] || deps[dep] !== oldDeps[dep]) {
+                    let id = oldDeps[dep];
+                    let parents = getParents(module.bundle.root, id);
+                    if (parents.length === 1) hmrDelete(module.bundle.root, id);
+                }
+            }
+            if (supportsSourceURL) // Global eval. We would use `new Function` here but browser
+            // support for source maps is better with eval.
+            (0, eval)(asset.output);
+            // $FlowFixMe
+            let fn = global.parcelHotUpdate[asset.id];
+            modules[asset.id] = [
+                fn,
+                deps
+            ];
+        }
+        // Always traverse to the parent bundle, even if we already replaced the asset in this bundle.
+        // This is required in case modules are duplicated. We need to ensure all instances have the updated code.
+        if (bundle.parent) hmrApply(bundle.parent, asset);
+    }
+}
+function hmrDelete(bundle, id) {
+    let modules = bundle.modules;
+    if (!modules) return;
+    if (modules[id]) {
+        // Collect dependencies that will become orphaned when this module is deleted.
+        let deps = modules[id][1];
+        let orphans = [];
+        for(let dep in deps){
+            let parents = getParents(module.bundle.root, deps[dep]);
+            if (parents.length === 1) orphans.push(deps[dep]);
+        }
+        // Delete the module. This must be done before deleting dependencies in case of circular dependencies.
+        delete modules[id];
+        delete bundle.cache[id];
+        // Now delete the orphans.
+        orphans.forEach((id)=>{
+            hmrDelete(module.bundle.root, id);
+        });
+    } else if (bundle.parent) hmrDelete(bundle.parent, id);
+}
+function hmrAcceptCheck(bundle /*: ParcelRequire */ , id /*: string */ , depsByBundle /*: ?{ [string]: { [string]: string } }*/ ) {
+    checkedAssets = {};
+    if (hmrAcceptCheckOne(bundle, id, depsByBundle)) return true;
+    // Traverse parents breadth first. All possible ancestries must accept the HMR update, or we'll reload.
+    let parents = getParents(module.bundle.root, id);
+    let accepted = false;
+    while(parents.length > 0){
+        let v = parents.shift();
+        let a = hmrAcceptCheckOne(v[0], v[1], null);
+        if (a) // If this parent accepts, stop traversing upward, but still consider siblings.
+        accepted = true;
+        else if (a !== null) {
+            // Otherwise, queue the parents in the next level upward.
+            let p = getParents(module.bundle.root, v[1]);
+            if (p.length === 0) {
+                // If there are no parents, then we've reached an entry without accepting. Reload.
+                accepted = false;
+                break;
+            }
+            parents.push(...p);
+        }
+    }
+    return accepted;
+}
+function hmrAcceptCheckOne(bundle /*: ParcelRequire */ , id /*: string */ , depsByBundle /*: ?{ [string]: { [string]: string } }*/ ) {
+    var modules = bundle.modules;
+    if (!modules) return;
+    if (depsByBundle && !depsByBundle[bundle.HMR_BUNDLE_ID]) {
+        // If we reached the root bundle without finding where the asset should go,
+        // there's nothing to do. Mark as "accepted" so we don't reload the page.
+        if (!bundle.parent) {
+            bundleNotFound = true;
+            return true;
+        }
+        return hmrAcceptCheckOne(bundle.parent, id, depsByBundle);
+    }
+    if (checkedAssets[id]) return null;
+    checkedAssets[id] = true;
+    var cached = bundle.cache[id];
+    if (!cached) return true;
+    assetsToDispose.push([
+        bundle,
+        id
+    ]);
+    if (cached && cached.hot && cached.hot._acceptCallbacks.length) {
+        assetsToAccept.push([
+            bundle,
+            id
+        ]);
+        return true;
+    }
+    return false;
+}
+function hmrDisposeQueue() {
+    // Dispose all old assets.
+    for(let i = 0; i < assetsToDispose.length; i++){
+        let id = assetsToDispose[i][1];
+        if (!disposedAssets[id]) {
+            hmrDispose(assetsToDispose[i][0], id);
+            disposedAssets[id] = true;
+        }
+    }
+    assetsToDispose = [];
+}
+function hmrDispose(bundle /*: ParcelRequire */ , id /*: string */ ) {
+    var cached = bundle.cache[id];
+    bundle.hotData[id] = {};
+    if (cached && cached.hot) cached.hot.data = bundle.hotData[id];
+    if (cached && cached.hot && cached.hot._disposeCallbacks.length) cached.hot._disposeCallbacks.forEach(function(cb) {
+        cb(bundle.hotData[id]);
+    });
+    delete bundle.cache[id];
+}
+function hmrAccept(bundle /*: ParcelRequire */ , id /*: string */ ) {
+    // Execute the module.
+    bundle(id);
+    // Run the accept callbacks in the new version of the module.
+    var cached = bundle.cache[id];
+    if (cached && cached.hot && cached.hot._acceptCallbacks.length) {
+        let assetsToAlsoAccept = [];
+        cached.hot._acceptCallbacks.forEach(function(cb) {
+            let additionalAssets = cb(function() {
+                return getParents(module.bundle.root, id);
+            });
+            if (Array.isArray(additionalAssets) && additionalAssets.length) assetsToAlsoAccept.push(...additionalAssets);
+        });
+        if (assetsToAlsoAccept.length) {
+            let handled = assetsToAlsoAccept.every(function(a) {
+                return hmrAcceptCheck(a[0], a[1]);
+            });
+            if (!handled) return fullReload();
+            hmrDisposeQueue();
+        }
+    }
+}
+
+},{}],"9wd5D":[function(require,module,exports,__globalThis) {
+"use strict";
+function _instanceof(left, right) {
+    if (right != null && typeof Symbol !== "undefined" && right[Symbol.hasInstance]) return !!right[Symbol.hasInstance](left);
+    else return left instanceof right;
+}
+/* global terra, DocumentTouch */ (function($) {
+    var terraSearch = document.querySelectorAll('.terra-search');
+    var request;
+    var lastFormData; // Used to check if the filters have been changed
+    // This is going to be set to FALSE when using the buil-in LOAD MORE button.
+    var clearContainer = true;
+    /**
+   * Detect if the device has touch screen
+   * https://stackoverflow.com/questions/4817029/whats-the-best-way-to-detect-a-touch-screen-device-using-javascript#4819886
+   */ function isTouchDevice() {
+        var prefixes = ' -webkit- -moz- -o- -ms- '.split(' ');
+        var mq = function mq(query) {
+            return window.matchMedia(query).matches;
+        };
+        if ('ontouchstart' in window || window.DocumentTouch && _instanceof(document, DocumentTouch)) return true;
+         // include the 'heartz' as a way to have a non matching MQ to help terminate the join
+        // https://git.io/vznFH
+        var query = [
+            '(',
+            prefixes.join('touch-enabled),('),
+            'heartz',
+            ')'
+        ].join('');
+        return mq(query);
+    }
+    /**
+   * Close all the custom dropdowns
+   */ function closeDropdowns() {
+        var dropdowns = document.querySelectorAll('.terra__dropdown');
+        var transitionEnd = whichTransitionEvent();
+        dropdowns.forEach(function(dropdown) {
+            if (!dropdown.classList.contains('visible')) return;
+            /**
+       * Hide the element when the animation is done
+       */ if (transitionEnd) {
+                var list = dropdown.querySelector('.terra__dropdown__list');
+                list.style.height = '0';
+                list.addEventListener(transitionEnd, function hideBlock() {
+                    this.style.display = 'none';
+                    this.removeEventListener(transitionEnd, hideBlock);
+                });
+            } else dropdown.style.display = 'none';
+            dropdown.classList.remove('visible');
+        });
+    }
+    /**
+   * Get all the data from the serialized form and "append" all the filters
+   * to the URL, with the exception of the one starting with `terra-`.
+   */ function updateUrl(formData, formName) {
+        var values = formData.split('&');
+        var urlData = [];
+        var queryUrl = '';
+        var urlParameters = {};
+        var search = window.location.search.substr(1);
+        var hash = window.location.hash;
+        var result = {};
+        search.split('&').forEach(function(part) {
+            var item = part.split('=');
+            result[item[0]] = decodeURIComponent(item[1]);
+        });
+        urlParameters = result;
+        /**
+     * Only the keys not starting with terra- and not empty, please :)
+     */ values.forEach(function(value) {
+            if (value.indexOf('posts-') === -1 && value.indexOf('query-') === -1 && value.indexOf('posts_per') === -1) {
+                var parts = value.split('=');
+                var v = parts[0]; // If the key already exists in the URL need to remove it from the latter.
+                if (urlParameters[v]) delete urlParameters[v];
+                if (v.length > 0) urlData.push(value);
+            } // get the pages base url with no pagination or filtering.
+        // if (value.indexOf('posts-base_url') === 0) {
+        //   queryUrl = decodeURIComponent(value.split('=')[1]);
+        // }
+        });
+        /**
+     * queryUrl was not being set due to a bug (one of many...) in Terra.
+     * So lets explicitly set the base url.
+     */ if (formName.indexOf('-feed') === -1) queryUrl = terra.archiveurl;
+        else queryUrl = location.protocol + '//' + location.host + location.pathname;
+        /**
+     * If `parameters` contains only `query=` there is nothing to do here
+     */ // if (urlData.length === 1 && urlData[0].indexOf('query') >= 0) {
+        //   window.history.pushState({}, '', queryUrl);
+        //   return;
+        // }
+        // Append the parameters that exists from the url.
+        // Object.keys(urlParameters).forEach(parameterKey => {
+        //   const value = urlParameters[parameterKey];
+        //   urlData.push(`${parameterKey}=${value}`);
+        // });
+        /**
+     * Update the URL without refresh
+     */ var parameters = urlData.join('&');
+        var qmark = parameters.length ? '?' : '';
+        var url = queryUrl + qmark + parameters + hash;
+        var isIE11 = !!window.MSInputMethodContext && !!document.documentMode;
+        if (!isIE11) window.history.pushState({}, '', url);
+    }
+    /**
+   * Perform the ajax request.
+   *
+   * @param {string} data serialized data.
+   */ function doAjax($form, formData, $container) {
+        if (request) request.abort();
+        $('body').trigger('terraStart', [
+            $form,
+            $container
+        ]);
+        var data = {
+            action: 'nine3_terra',
+            nonce: terra.nonce,
+            terraFilter: true,
+            terraName: $form.attr('name'),
+            terraAppend: !clearContainer,
+            params: formData,
+            uid: $form.data('uid')
+        };
+        $form.removeClass('terra--done');
+        // console.log(data);
+        request = $.ajax({
+            // eslint-disable-line
+            type: 'POST',
+            url: terra.ajaxurl,
+            data: data,
+            success: function success(response) {
+                /**
+         * Remove all the children
+         */ if (clearContainer) $container.empty();
+                var $items = $(response);
+                if ($items.length) {
+                    $items.not('.terra-posts-found').addClass('loaded');
+                    $container.append($items); // There are more elements to load?
+                    var foundPosts = parseInt($container.find('terra-found').html(), 10);
+                    var terraPostsCount = parseInt($container.find('terra-posts-count').html(), 10);
+                    var terraOffset = parseInt($container.find('terra-offset').html(), 10);
+                    var terraTax = $container.find('terra-tax').html();
+                    if (terraTax) {
+                        var terraTaxArray = terraTax.split(',');
+                        if (terraTax.length) $('.terra__select.terra-filter option').each(function(i, el) {
+                            if (terraTaxArray.includes(el.value) || el.value === '' || el.value == null || el.value === 'ASC' || el.value === 'DESC') el.removeAttribute('disabled');
+                            else el.setAttribute('disabled', 'disabled');
+                        });
+                    }
+                    $form.find('input[name="posts-offset"]').val(terraOffset); // if (terraOffset + terraPostsCount >= foundPosts) {
+                    //   $form.addClass('terra-more--none');
+                    // }
+                    if (foundPosts === 0 || terraOffset === foundPosts) {
+                        $form.addClass('terra-more--none');
+                        $form.find('.terra-submit').hide();
+                    } else {
+                        $form.removeClass('terra-more--none');
+                        $form.find('.terra-submit').show();
+                    }
+                    /**
+           * Update the label for founded posts, if any.
+           */ var $postsFound = $form.find('.terra-posts-found__label');
+                    if ($postsFound.length) $postsFound.html($container.find('terra-posts-found-label').html());
+                     // Don't need the custom <terra-*> tags anymore
+                    $container.find('terra-tax').remove();
+                    $container.find('terra-found').remove();
+                    $container.find('terra-offset').remove();
+                    $container.find('terra-posts-count').remove();
+                    $container.find('terra-posts-found-label').remove();
+                    $form.removeClass('terra--ajax');
+                    $form.addClass('terra--done');
+                } else // No more items.
+                $form.addClass('terra-more--none');
+                clearContainer = true;
+                $('body').trigger('terraDone', [
+                    $container,
+                    $items
+                ]);
+            }
+        });
+    }
+    /**
+   * Prevent the form submission and do the ajax request.
+   */ function submitForm(form, event1) {
+        if (!form.classList.contains('terra')) return true;
+        if (event1) event1.preventDefault();
+         // The ajax process is started
+        var $form = $(form);
+        /**
+     * Update the "terra-more" property:
+     *
+     * 0 => no load more (so ignore the offset parameter)
+     * 1 => load more
+     */ $form.find('input[name="terra-more"]').val(clearContainer ? 0 : 1);
+        var formData = $form.serialize();
+        var $container = $form.find('.terra-container');
+        /**
+     * The form is submitted every time you click on a filter, even if you have selected the same option.
+     * So, to avoid uploading the content when no filter has changed, we're going to compare the current
+     * formData with the one used for the previous request.
+     *
+     * If something has changed, we perform the request, if not we ignore everything :)
+     *
+     * But this is true only when clearContainer is set to false.
+     */ // eslint-disable-next-line eqeqeq
+        if (clearContainer && formData == lastFormData) return false;
+        lastFormData = formData;
+        $form.addClass('terra--ajax');
+        /**
+     * Update the URL with the filters selected
+     */ updateUrl(formData, form.name);
+        /**
+     * Perform the ajax request
+     */ doAjax($form, formData, $container);
+        return false;
+    }
+    /**
+   * Reset the fields within the form.
+   */ function clearForm(form) {
+        var elements = form.elements;
+        form.reset();
+        for(var i = 0; i < elements.length; i++){
+            var element = elements[i];
+            var fieldType = element.type.toLowerCase();
+            if (element.name == 'posts_per_page' || element.name == 'posts-offset') continue;
+            switch(fieldType){
+                case 'search':
+                    element.value = '';
+                    element.defaultValue = '';
+                    break;
+                case 'text':
+                case 'password':
+                case 'textarea':
+                case 'hidden':
+                    element.value = '';
+                    break;
+                case 'radio':
+                case 'checkbox':
+                    if (element.checked) element.checked = false;
+                    break;
+                case 'select':
+                case 'select-one':
+                case 'select-multi':
+                    element.selectedIndex = 0;
+                    break;
+                default:
+                    break;
+            }
+        }
+        submitForm(form);
+    }
+    /**
+   * Collapse the dropdown when clicking outside it.
+   */ document.addEventListener('click', function(e) {
+        var target = e.target;
+        var parent = target.parentNode; // Am I clicking any of the <span> element inside the "terra__dropdown__selected" button?
+        if (parent.classList.contains('terra__dropdown__selected')) {
+            target = parent;
+            parent = target.parentNode;
+        } // Check if the current element is already open
+        var isOpen = parent.classList.contains('visible'); // Close all the dropdowns (included this one)
+        closeDropdowns(); // If the element was open before calling closeDropdowns don't need to do anything else!
+        if (isOpen) return;
+         // Am I clicking on the custom select button?
+        if (target.classList.contains('terra__dropdown__selected')) {
+            /**
+       * Toggle the list height
+       */ var list = target.nextSibling; // list.style.setProperty('--max-height', 0);
+            // list.style.setProperty('--max-height', `${list.children[0].clientHeight}px`);
+            list.style.maxHeight = 'none';
+            list.style.height = '0px';
+            list.style.display = 'block';
+            list.style.height = "".concat(list.children[0].clientHeight, "px");
+            parent.classList.add('visible');
+            e.stopPropagation(); // Am I clicking on the custom select single item?
+        } else if (target.classList.contains('terra__dropdown__list__button')) {
+            /**
+       * When submitting the form with AJAX, need to update the <select>
+       * as the button itself is not part of the value got from
+       * $form.serialize();
+       */ var name = target.getAttribute('name'); // IE doesn't support .closest on a JS node.
+            var form = $(target).closest('form')[0];
+            var select = form.querySelector("select[data-filter=\"".concat(name, "\"]")); // The span "selected" label
+            var _terra = $(target).closest('.terra__dropdown')[0];
+            var label = _terra.querySelector('.terra__dropdown__selected__label');
+            select.value = target.value; // Update the <span> label
+            label.innerHTML = target.innerHTML; // Am I clicking on the custom checkbox / radio filters?
+        } else if (target.classList.contains('terra-filter') && target.type && [
+            'checkbox',
+            'radio'
+        ].indexOf(target.type) >= 0) {
+            /**
+       * Checkboxes and radio boxes will automatically trigger the form submit
+       */ var _form = $(target).closest('form')[0];
+            submitForm(_form);
+        }
+    });
+    /**
+   * Search input trigger load on change
+   */ terraSearch.forEach(function(input) {
+        // IE doesn't support .closest on a JS node.
+        var form = $(input).closest('form.terra')[0];
+        var debounce = parseInt(input.getAttribute('data-debounce'), 10) || 200;
+        var timeout = null;
+        input.addEventListener('input', function() {
+            clearTimeout(timeout);
+            timeout = setTimeout(function() {
+                submitForm(form);
+            }, debounce);
+        });
+        var suggestions = document.querySelectorAll('.terra .g02__suggested-link');
+        var _loop = function _loop(i) {
+            suggestions[i].addEventListener('click', function(event1) {
+                var searchTerm = suggestions[i].innerHTML;
+                event1.preventDefault();
+                input.value = searchTerm;
+                submitForm(form);
+            });
+        };
+        for(var i = 0; i < suggestions.length; i++)_loop(i);
+    });
+    function whichTransitionEvent() {
+        var el = document.createElement('fakeelement');
+        var transitions = {
+            transition: 'transitionend',
+            OTransition: 'oTransitionEnd',
+            MozTransition: 'transitionend',
+            WebkitTransition: 'webkitTransitionEnd'
+        };
+        var keys = Object.keys(transitions);
+        for(var i = 0, l = keys.length; i < l; i++){
+            var key = keys[i];
+            if (el.style[key] !== undefined) return transitions[key];
+        }
+        return null;
+    }
+    /**
+   * When clicking on the "LOAD MORE" button we have to keep the items in the container
+   */ $('body').on('click', '.terra-submit', function() {
+        clearContainer = false;
+        var form = $(event.target).closest('form')[0];
+        submitForm(form);
+    }).ready(function() {
+        if (isTouchDevice()) $('form.terra').addClass('is-touch');
+         // Serialize the data of the form
+        lastFormData = $('form.terra').first().serialize();
+    })/**
+   * On select change (for touch devices only) we need to trigger the form submit
+   * When using not touch devices this event have to be ignored, because the styled dropdown
+   * will take care of emitting the signal!
+   *
+   * This event has also to be triggered when not using the "styled" dropdown.
+   */ .on('change', '.terra__select', function() {
+        var $this = $(this);
+        var $form = $this.closest('form');
+        if ($form.hasClass('is-touch') || $this.hasClass('default-style')) submitForm($form.get(0));
+    });
+    /**
+   * Submit the form using AJAX
+   */ $('body').on('submit', function(event1) {
+        submitForm(event1.target, event1);
+    });
+    /**
+   * Force select reset to placeholder
+   */ $('.terra button[type="reset"]').on('click', function() {
+        $('.terra__select option').each(function() {
+            var isDisabled = $(this).prop('disabled');
+            if (isDisabled) $(this).attr('selected', 'selected');
+            else $(this).removeAttr('selected');
+        });
+    });
+    /**
+   * Reset the form when using <input type="reset"> button
+   */ var isIE11 = !!window.MSInputMethodContext && !!document.documentMode;
+    document.addEventListener('reset', function(event1) {
+        if (isIE11) {
+            var currentURL = window.location.href;
+            var newURL = currentURL.substring(0, currentURL.indexOf('?'));
+            window.location.href = newURL + '?f=#filters';
+        } else clearForm(event1.target);
+    });
+})(jQuery);
+
+},{}]},["iHZJa","9wd5D"], "9wd5D", "parcelRequireb0aa", {})
+
+//# sourceMappingURL=terra.js.map

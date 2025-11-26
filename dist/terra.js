@@ -765,6 +765,22 @@ function _instanceof(left, right) {
         });
     }
     /**
+	 * Remove duplicate parameters
+	 */ function removeDuplicates(serializedData, keepValue) {
+        var pairs = serializedData.split("&");
+        var finalPairs = {};
+        pairs.forEach(function(pair) {
+            var [key, value] = pair.split("=");
+            if (value === undefined) value = "";
+            if (keepValue !== undefined && decodeURIComponent(value) === keepValue) finalPairs[key] = value;
+            else if (!(key in finalPairs)) // keep last occurrence by default
+            finalPairs[key] = value;
+            else // overwrite for last occurrence
+            finalPairs[key] = value;
+        });
+        return $.param(finalPairs);
+    }
+    /**
 	 * Get all the data from the serialized form and "append" all the filters
 	 * to the URL, with the exception of the one starting with `terra-`.
 	 */ function updateUrl(formData, formName) {
@@ -788,27 +804,13 @@ function _instanceof(left, right) {
                 var v = parts[0]; // If the key already exists in the URL need to remove it from the latter.
                 if (urlParameters[v]) delete urlParameters[v];
                 if (v.length > 0) urlData.push(value);
-            } // get the pages base url with no pagination or filtering.
-        // if (value.indexOf('posts-base_url') === 0) {
-        //   queryUrl = decodeURIComponent(value.split('=')[1]);
-        // }
+            }
         });
         /**
 		 * queryUrl was not being set due to a bug (one of many...) in Terra.
 		 * So lets explicitly set the base url.
 		 */ if (formName.indexOf("-feed") === -1) queryUrl = terra.archiveurl;
         else queryUrl = location.protocol + "//" + location.host + location.pathname;
-        /**
-		 * If `parameters` contains only `query=` there is nothing to do here
-		 */ // if (urlData.length === 1 && urlData[0].indexOf('query') >= 0) {
-        //   window.history.pushState({}, '', queryUrl);
-        //   return;
-        // }
-        // Append the parameters that exists from the url.
-        // Object.keys(urlParameters).forEach(parameterKey => {
-        //   const value = urlParameters[parameterKey];
-        //   urlData.push(`${parameterKey}=${value}`);
-        // });
         /**
 		 * Update the URL without refresh
 		 */ var parameters = urlData.join("&");
@@ -909,6 +911,15 @@ function _instanceof(left, right) {
 		 */ $form.find('input[name="terra-more"]').val(clearContainer ? 0 : 1);
         var formData = $form.serialize();
         var $container = $form.find(".terra-container");
+        var $selects = $form.find(".terra__select:visible"); // only visible selects
+        if ($selects.length) // Iterate over each visible select
+        $selects.each(function() {
+            var $this = $(this);
+            var selectedValue = $this.find("option:selected").val();
+            // Remove duplicates keeping the selected value of this select
+            formData = removeDuplicates(formData, selectedValue);
+        });
+        else formData = removeDuplicates(formData);
         /**
 		 * The form is submitted every time you click on a filter, even if you have selected the same option.
 		 * So, to avoid uploading the content when no filter has changed, we're going to compare the current
@@ -1059,6 +1070,7 @@ function _instanceof(left, right) {
         if (isTouchDevice()) $("form.terra").addClass("is-touch");
          // Serialize the data of the form
         lastFormData = $("form.terra").first().serialize();
+        lastFormData = removeDuplicates(lastFormData);
     })/**
 		 * On select change (for touch devices only) we need to trigger the form submit
 		 * When using not touch devices this event have to be ignored, because the styled dropdown
@@ -1068,6 +1080,17 @@ function _instanceof(left, right) {
 		 */ .on("change", ".terra__select", function() {
         var $this = $(this);
         var $form = $this.closest("form");
+        // Get the selected value (string for single-select)
+        var selectedValue = $this.val();
+        // Update the "selected" property and the HTML attribute for this select only
+        $this.find("option").each(function() {
+            var isSelected = this.value === selectedValue;
+            this.selected = isSelected;
+            // Update HTML attribute if needed
+            if (isSelected) this.setAttribute("selected", "");
+            else this.removeAttribute("selected");
+        });
+        // Submit the form if needed
         if ($form.hasClass("is-touch") || $this.hasClass("default-style")) submitForm($form.get(0));
     });
     /**

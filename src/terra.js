@@ -16,11 +16,11 @@ function _instanceof(left, right) {
 	// This is going to be set to FALSE when using the buil-in LOAD MORE button.
 
 	var clearContainer = true;
+
 	/**
 	 * Detect if the device has touch screen
 	 * https://stackoverflow.com/questions/4817029/whats-the-best-way-to-detect-a-touch-screen-device-using-javascript#4819886
 	 */
-
 	function isTouchDevice() {
 		var prefixes = " -webkit- -moz- -o- -ms- ".split(" ");
 
@@ -36,10 +36,10 @@ function _instanceof(left, right) {
 		var query = ["(", prefixes.join("touch-enabled),("), "heartz", ")"].join("");
 		return mq(query);
 	}
+
 	/**
 	 * Close all the custom dropdowns
 	 */
-
 	function closeDropdowns() {
 		var dropdowns = document.querySelectorAll(".terra__dropdown");
 		var transitionEnd = whichTransitionEvent();
@@ -65,11 +65,36 @@ function _instanceof(left, right) {
 			dropdown.classList.remove("visible");
 		});
 	}
+
+	/**
+	 * Remove duplicate parameters
+	 */
+	function removeDuplicates(serializedData, keepValue) {
+		var pairs = serializedData.split("&");
+		var finalPairs = {};
+
+		pairs.forEach(function (pair) {
+			var [key, value] = pair.split("=");
+			if (value === undefined) value = "";
+
+			if (keepValue !== undefined && decodeURIComponent(value) === keepValue) {
+				finalPairs[key] = value;
+			} else if (!(key in finalPairs)) {
+				// keep last occurrence by default
+				finalPairs[key] = value;
+			} else {
+				// overwrite for last occurrence
+				finalPairs[key] = value;
+			}
+		});
+
+		return $.param(finalPairs);
+	}
+
 	/**
 	 * Get all the data from the serialized form and "append" all the filters
 	 * to the URL, with the exception of the one starting with `terra-`.
 	 */
-
 	function updateUrl(formData, formName) {
 		var values = formData.split("&");
 		var urlData = [];
@@ -83,10 +108,10 @@ function _instanceof(left, right) {
 			result[item[0]] = decodeURIComponent(item[1]);
 		});
 		urlParameters = result;
+
 		/**
 		 * Only the keys not starting with terra- and not empty, please :)
 		 */
-
 		values.forEach(function (value) {
 			if (value.indexOf("posts-") === -1 && value.indexOf("query-") === -1 && value.indexOf("posts_per") === -1) {
 				var parts = value.split("=");
@@ -99,16 +124,13 @@ function _instanceof(left, right) {
 				if (v.length > 0) {
 					urlData.push(value);
 				}
-			} // get the pages base url with no pagination or filtering.
-			// if (value.indexOf('posts-base_url') === 0) {
-			//   queryUrl = decodeURIComponent(value.split('=')[1]);
-			// }
+			}
 		});
+
 		/**
 		 * queryUrl was not being set due to a bug (one of many...) in Terra.
 		 * So lets explicitly set the base url.
 		 */
-
 		if (formName.indexOf("-feed") === -1) {
 			queryUrl = terra.archiveurl;
 		} else {
@@ -116,22 +138,8 @@ function _instanceof(left, right) {
 		}
 
 		/**
-		 * If `parameters` contains only `query=` there is nothing to do here
-		 */
-		// if (urlData.length === 1 && urlData[0].indexOf('query') >= 0) {
-		//   window.history.pushState({}, '', queryUrl);
-		//   return;
-		// }
-		// Append the parameters that exists from the url.
-		// Object.keys(urlParameters).forEach(parameterKey => {
-		//   const value = urlParameters[parameterKey];
-		//   urlData.push(`${parameterKey}=${value}`);
-		// });
-
-		/**
 		 * Update the URL without refresh
 		 */
-
 		var parameters = urlData.join("&");
 		var qmark = parameters.length ? "?" : "";
 		var url = queryUrl + qmark + parameters + hash;
@@ -141,12 +149,12 @@ function _instanceof(left, right) {
 			window.history.pushState({}, "", url);
 		}
 	}
+
 	/**
 	 * Perform the ajax request.
 	 *
 	 * @param {string} data serialized data.
 	 */
-
 	function doAjax($form, formData, $container) {
 		if (request) {
 			request.abort();
@@ -246,10 +254,10 @@ function _instanceof(left, right) {
 			},
 		});
 	}
+
 	/**
 	 * Prevent the form submission and do the ajax request.
 	 */
-
 	function submitForm(form, event) {
 		if (!form.classList.contains("terra")) {
 			return true;
@@ -260,6 +268,7 @@ function _instanceof(left, right) {
 		} // The ajax process is started
 
 		var $form = $(form);
+
 		/**
 		 * Update the "terra-more" property:
 		 *
@@ -268,8 +277,24 @@ function _instanceof(left, right) {
 		 */
 
 		$form.find('input[name="terra-more"]').val(clearContainer ? 0 : 1);
+
 		var formData = $form.serialize();
 		var $container = $form.find(".terra-container");
+		var $selects = $form.find(".terra__select:visible"); // only visible selects
+
+		if ($selects.length) {
+			// Iterate over each visible select
+			$selects.each(function () {
+				var $this = $(this);
+				var selectedValue = $this.find("option:selected").val();
+
+				// Remove duplicates keeping the selected value of this select
+				formData = removeDuplicates(formData, selectedValue);
+			});
+		} else {
+			formData = removeDuplicates(formData);
+		}
+
 		/**
 		 * The form is submitted every time you click on a filter, even if you have selected the same option.
 		 * So, to avoid uploading the content when no filter has changed, we're going to compare the current
@@ -299,10 +324,10 @@ function _instanceof(left, right) {
 		doAjax($form, formData, $container);
 		return false;
 	}
+
 	/**
 	 * Reset the fields within the form.
 	 */
-
 	function clearForm(form) {
 		var elements = form.elements;
 		form.reset();
@@ -349,10 +374,10 @@ function _instanceof(left, right) {
 
 		submitForm(form);
 	}
+
 	/**
 	 * Collapse the dropdown when clicking outside it.
 	 */
-
 	document.addEventListener("click", function (e) {
 		var target = e.target;
 		var parent = target.parentNode; // Am I clicking any of the <span> element inside the "terra__dropdown__selected" button?
@@ -413,10 +438,10 @@ function _instanceof(left, right) {
 			submitForm(_form);
 		}
 	});
+
 	/**
 	 * Search input trigger load on change
 	 */
-
 	terraSearch.forEach(function (input) {
 		// IE doesn't support .closest on a JS node.
 		var form = $(input).closest("form.terra")[0];
@@ -464,10 +489,10 @@ function _instanceof(left, right) {
 
 		return null;
 	}
+
 	/**
 	 * When clicking on the "LOAD MORE" button we have to keep the items in the container
 	 */
-
 	$("body")
 		.on("click", ".terra-submit", function () {
 			clearContainer = false;
@@ -480,6 +505,7 @@ function _instanceof(left, right) {
 			} // Serialize the data of the form
 
 			lastFormData = $("form.terra").first().serialize();
+			lastFormData = removeDuplicates(lastFormData);
 		})
 		/**
 		 * On select change (for touch devices only) we need to trigger the form submit
@@ -492,21 +518,38 @@ function _instanceof(left, right) {
 			var $this = $(this);
 			var $form = $this.closest("form");
 
+			// Get the selected value (string for single-select)
+			var selectedValue = $this.val();
+
+			// Update the "selected" property and the HTML attribute for this select only
+			$this.find("option").each(function () {
+				var isSelected = this.value === selectedValue;
+				this.selected = isSelected;
+
+				// Update HTML attribute if needed
+				if (isSelected) {
+					this.setAttribute("selected", "");
+				} else {
+					this.removeAttribute("selected");
+				}
+			});
+
+			// Submit the form if needed
 			if ($form.hasClass("is-touch") || $this.hasClass("default-style")) {
 				submitForm($form.get(0));
 			}
 		});
+
 	/**
 	 * Submit the form using AJAX
 	 */
-
 	$("body").on("submit", function (event) {
 		submitForm(event.target, event);
 	});
+
 	/**
 	 * Force select reset to placeholder
 	 */
-
 	$('.terra button[type="reset"]').on("click", function () {
 		$(".terra__select option").each(function () {
 			var isDisabled = $(this).prop("disabled");
@@ -518,6 +561,7 @@ function _instanceof(left, right) {
 			}
 		});
 	});
+
 	/**
 	 * Reset the form when using <input type="reset"> button
 	 */
